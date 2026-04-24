@@ -1,0 +1,15 @@
+{
+    "hue": 0, 
+    "palette": {
+        "palette": 1, 
+        "color1": "#ff0000", 
+        "color3": "#ffff00", 
+        "color2": "#00ff00", 
+        "color4": "#ff00ff", 
+        "hue": "#ff0000"
+    },
+    "cooling": 60,
+    "sparking": 36, 
+    "customcolor": "#ff0000",
+    "direction": 1
+}

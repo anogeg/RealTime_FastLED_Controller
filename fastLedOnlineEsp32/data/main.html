@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>Main</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="style/global.css">
+    <link rel="stylesheet" href="style/style_main.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascript/utilities.js" defer></script>
+    <script src="javascript/main.js" defer></script>
+    <script>
+        let v_brightness = '%brightness%';
+        let v_fps = '%fps%';
+        let v_glint = '%glint_active%';
+        let v_chance = '%glint_chance%';
+        let v_time = '%glint_time%';
+    </script>
+</head>
+
+<body>
+    <div class="power">
+        <h1>Consommation</h1>
+        <h2>Watts</h2>
+        <span id="watts">0</span>
+    </div>
+
+    <div class="buttons">
+        <button class="fill" onclick="location.href='/fillSolid'">FILL</button>
+        <button class="fade" onclick="location.href='/fade'">FADE</button>
+        <button class="f_gradient" onclick="location.href='/fillGradient'">GRADIENT</button>
+        <button class="rainbow" onclick="location.href='/rainbow'">RAINBOW</button>
+        <button class="f_palette" onclick="location.href='/fillPalette'">PALETTE</button>
+        <button class="t_palette" onclick="location.href='/flushPalette'">PALETTE FLUSH</button>
+        <button class="t_palette" onclick="location.href='/paletteRandom'">PALETTE RANDOM</button>
+        <button class="colorwipe" onclick="location.href='/colorWipe'">COLOR WIPE</button>
+        <button class="t_palette" onclick="location.href='/fire'">FIRE</button>
+        <button class="comet" onclick="location.href='/comet'">COMET</button>
+        <button class="t_sparkle" onclick="location.href='/sparkle'">SPARKLE</button>
+        <button class="t_paletteblack" onclick="location.href='/twinklePalettetoBlack'">SPARKLE PALETTE</button>
+        <button class="soundmeter" onclick="location.href='/soundmeter'">SOUND METER</button>
+        <button class="randomtail" onclick="location.href='/randomTail'">RANDOM TAIL</button>
+        <button class="randomStick" onclick="location.href='/randomStick'">RANDOM STICK</button>
+        <button class="custompalette" onclick="location.href='/custompalette'">PALETTE CUSTOM</button>
+    </div>
+
+    <div class="brightglint">
+        <h2>Luminosité</h2>
+        <span id="brightness_value">50</span>
+        <input type="range" name="brightness" id="brightness" min="0" max="100" step="1"
+            onChange="updateDisplayedValue(this.value, 'brightness_value')" oninput="updateDisplayedValue(this.value, 'brightness_value')">
+
+        <h2>FPS</h2>
+        <span id="fps_value">50</span>
+        <input type="range" name="fps" id="fps" min="1" max="101" step="5"
+            onChange="updateDisplayedValue(this.value, 'fps_value')" oninput="updateDisplayedValue(this.value, 'fps_value')">
+
+        <h2 id="gl">Glint</h2>
+        <input type="radio" name="glint" id="glinton" value="on">
+        <label for="glinton">Glint On</label>
+        <input type="radio" name="glint" id="glintoff" value="off" checked>
+        <label for="glintoff">Glint Off</label>
+
+        <div class="glintset">
+            <label for="chance">Chance de créer une étincelle (%)</label>
+            <span id="chance_value"></span>
+            <input type="range" name="chance" id="chance" min="0" max="100" step="1"
+                onchange="updateDisplayedValue(this.value, 'chance_value')" oninput="updateDisplayedValue(this.value, 'chance_value')">
+
+            <label for="time">Durée de vie d'une étincelle</label>
+            <span id="time_value"></span>
+            <input type="range" name="time" id="time" min="0" max="100" step="1"
+                onchange="updateDisplayedValue(this.value, 'time_value')" oninput="updateDisplayedValue(this.value, 'time_value')">
+        </div>
+
+        <button class="store">Enregistrer</button>
+    </div>
+
+    <button class="stop" onclick="location.href='/stop'">ÉTEINDRE</button>
+</body>
+
+</html>

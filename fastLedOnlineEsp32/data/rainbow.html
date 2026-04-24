@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>RAINBOW</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_rainbow.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_storeButton.css') }}">
+    <link rel="stylesheet" href="style_rainbow.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./static/scripts/utilities.js" defer></script>
+    <script src="./static/scripts/rainbow.js" defer></script>
+    <script>
+        let v_nbColor1 = '{{ settings[0] }}';
+        let v_nbColor2 = '{{ settings[1] }}';
+        let v_speed = '{{ settings[2] }}';
+        let v_saturation = '{{ settings[3] }}';
+        let v_direction = '{{ settings[4] }}';
+        let v_low = '{{ settings[5] }}';
+        let v_high = '{{ settings[6] }}';
+        let v_bpm = '{{ settings[7] }}';
+    </script>    
+</head>
+
+<body>
+    <div>
+        <span id="nbValue">250</span>
+        <label for="nb_color">Nombre de couleurs différentes</label>
+        <input type="range" name="nb_color" id="nb_color" min="1" max="500" step="1" value="250"
+            onchange="rangeSlide(this.value, 'nbValue')" oninput="rangeSlide(this.value, 'nbValue')">
+    </div>
+
+    <div>
+        <span id="speedValue">250</span>
+        <label for="speed">Delais</label>
+        <input type="range" name="speed" id="speed" min="0" max="500" step="1" value="250"
+            onchange="rangeSlide(this.value, 'speedValue')" oninput="rangeSlide(this.value, 'speedValue')">
+    </div>
+        
+    <div>
+        <span id="saturationValue">255</span>
+        <label for="sat">Saturation</label>
+        <input type="range" name="sat" id="sat" min="0" max="255" step="1" value="255"
+            onchange="rangeSlide(this.value, 'saturationValue')" oninput="rangeSlide(this.value, 'saturationValue')">
+    </div>
+    
+    <div>
+        <input type="radio" name="dir" id="forw" value="0" checked>
+        <label for="forw">Avant</label>
+        <input type="radio" name="dir" id="back" value="1">
+        <label for="back">Arrière</label>
+        <input type="radio" name="dir" id="sin" value="2">
+        <label for="sin">Rebond lisse</label>
+    
+        <div class="sinset">       
+            <span id="bpmValue">10</span>
+            <label for="bpm">BPM</label>
+            <input type="range" name="bpm" id="bpm" min="0" max="120" step="1" value="10"
+                onchange="rangeSlide(this.value, 'bpmValue')" oninput="rangeSlide(this.value, 'bpmValue')">
+                
+            <span id="lowValue">0</span>
+            <label for="low">Index bas</label>
+            <input type="range" name="low" id="low" min="0" max="300" step="1" value="0"
+                onchange="rangeSlide(this.value, 'lowValue')" oninput="rangeSlide(this.value, 'lowValue')">
+                
+            <span id="highValue">500</span>
+            <label for="high">Index haut</label>
+            <input type="range" name="high" id="high" min="0" max="500" step="1" value="500"
+                onchange="rangeSlide(this.value, 'highValue')" oninput="rangeSlide(this.value, 'highValue')">
+        </div>
+    </div>
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

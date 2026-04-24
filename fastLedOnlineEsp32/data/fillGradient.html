@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dégradé</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style/style_fillGradient.css">
+    <link rel="stylesheet" href="style/global.css">    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascript/utilities.js" defer></script>
+    <script src="javascript/fillGradient.js" defer></script>
+    <script>
+        let v_color1 = '%color1%';
+        let v_color2 = '%color2%';
+        let v_lenghthue = '%lenghthue%';
+    </script>
+</head>
+
+<body>
+    <h1>Couleur gauche</h1>
+    <input type="color" name="color1" id="color1" value="#00aaff">
+    <h1>Couleur droite</h1>
+    <input type="color" name="color2" id="color2" value="#ffdd00">
+    <h1>Direction du dégradé</h1>
+    <input type="radio" name="lenghthue" id="short" value="1">
+    <label for="short">Plus court</label>
+    <input type="radio" name="lenghthue" id="long" value="0" checked>
+    <label for="long">Plus long</label>
+    <button class="reverse">Inverser</button>
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+    "lowhue": "#ff0000",
+    "highhue": "#ffff00", 
+    "deltaindex": 2, 
+    "variance": 90, 
+    "blend": 5, 
+    "fadehighlimit": 20, 
+    "fadelowlimit": 10, 
+    "palettetime": 8, 
+    "blendtype": 1, 
+    "allhue": 0
+}

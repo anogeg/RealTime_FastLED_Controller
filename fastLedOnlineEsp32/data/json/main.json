@@ -1,0 +1,9 @@
+{
+    "glint": {
+        "active": 0, 
+        "chance": 50, 
+        "time": 10
+    }, 
+    "brightness": 127,
+    "fps": 30
+}

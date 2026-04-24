@@ -1,0 +1,17 @@
+{
+    "color": "#ff0000",
+    "rgb": [
+        0,
+        255,
+        10
+    ],
+    "sin": [
+        10,
+        0,
+        187
+    ],
+    "direction": 2,
+    "length": 3,
+    "blend": 20,
+    "blendOdds": 3
+}

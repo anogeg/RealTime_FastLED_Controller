@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Random Sticks</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style/global.css">
+    <link rel="stylesheet" href="style/style_randomStick.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascript/utilities.js" defer></script>
+    <script src="javascript/randomStick.js" defer></script>
+    <script>
+        let v_hueRange = '%hues_0%';
+        let v_lowHue = '%hues_1%';
+        let v_highHue = '%hues_2%';
+        let v_spread = '%spread%';
+        let v_blend = '%blend%';
+        let v_randomColor = '%randomColor%';
+        let v_spawnOdd = '%spawnOdd%';
+        let v_minLength = '%length_0%';
+        let v_maxLength = '%length_1%';
+        let v_color = '%color%';
+        let v_rgb = '%rgb_0%';
+        let v_saturation = '%rgb_1%';
+        let v_speed = '%rgb_2%';
+    </script>
+</head>
+
+<body>
+
+    <input type="radio" name="hue" id="hue_all" value="1">
+    <label for="hue_all">Toute les teintes</label>
+    <input type="radio" name="hue" id="hue_range" value="0">
+    <label for="hue_range">Fourchette de teintes</label>
+    <div class="hue">
+        <input type="color" id="hue_hue1">
+        <input type="color" id="hue_hue2">
+    </div>
+
+    <input type="radio" name="spread" id="spread_blur" value="1">
+    <label for="spread_blur">Spread</label>
+    <input type="radio" name="spread" id="spread_none" value="0">
+    <label for="spread_none">Pas de spread</label>
+
+    <label for="blend">Blend</label>
+    <span id="blend_value"></span>
+    <input type="range" name="blend" id="blend" min="1" max="100" step="1"
+        onchange="updateDisplayedValue(this.value, 'blend_value')" oninput="updateDisplayedValue(this.value, 'blend_value')">
+
+    <input type="radio" name="randomColor" id="randomColor_yes" value="1">
+    <label for="randomColor_yes">Couleurs aléatoires</label>
+    <input type="radio" name="randomColor" id="randomColor_no" value="0">
+    <label for="randomColor_no">Couleur prédéfinie</label>
+    <div class="color">
+        <h1>Couleur</h1>
+        <input type="color" name="color" id="color">
+    </div>
+
+
+    <div class="rgb">
+        <h1>Rgb</h1>
+        <input type="radio" name="rgb" id="rgb_on" value="1">
+        <label for="rgb_on">Rgb On</label>
+        <input type="radio" name="rgb" id="rgb_off" value="0">
+        <label for="rgb_off">Rgb Off</label>
+        <div class="rgbset">
+            <label for="saturation">Saturation</label>
+            <span id="saturation_value"></span>
+            <input type="range" name="saturation" id="saturation" min="0" max="255" step="1"
+                onchange="updateDisplayedValue(this.value, 'saturation_value')"
+                oninput="updateDisplayedValue(this.value, 'saturation_value')">
+
+            <label for="speed">Vitesse</label>
+            <span id="speed_value"></span>
+            <input type="range" name="speed" id="speed" min="0" max="100" step="1"
+                onchange="updateDisplayedValue(this.value, 'speed_value')" oninput="updateDisplayedValue(this.value, 'speed_value')">
+        </div>
+    </div>
+
+    <label for="spawnOdd">Probabilité d'apparition</label>
+    <span id="spawnOdd_value"></span>
+    <input type="range" name="spawnOdd" id="spawnOdd" min="1" max="10" step="1"
+        onchange="updateDisplayedValue(this.value, 'spawnOdd_value')" oninput="updateDisplayedValue(this.value, 'spawnOdd_value')">
+
+    <label for="minLength">Longueur minimale</label>
+    <span id="minLength_value"></span>
+    <input type="range" name="minLength" id="minLength" min="0" max="100" step="1"
+        onchange="updateDisplayedValue(this.value, 'minLength_value');verifyOrdinality('minLength', 'maxLength')"
+        oninput="updateDisplayedValue(this.value, 'minLength_value');verifyOrdinality('minLength', 'maxLength')">
+
+
+    <label for="maxLength">Longueur maximale</label>
+    <span id="maxLength_value"></span>
+    <input type="range" name="maxLength" id="maxLength" min="0" max="100" step="1"
+        onchange="updateDisplayedValue(this.value, 'maxLength_value');verifyOrdinality('minLength', 'maxLength')"
+        oninput="updateDisplayedValue(this.value, 'maxLength_value');verifyOrdinality('minLength', 'maxLength')">
+
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

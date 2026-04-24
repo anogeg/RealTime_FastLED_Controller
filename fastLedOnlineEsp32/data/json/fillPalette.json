@@ -1,0 +1,17 @@
+{
+    "direction": 2, 
+    "deltaindex": 1, 
+    "palette": {
+        "palette": 1, 
+        "color1": "#ff0000", 
+        "color3": "#ffff00", 
+        "color2": "#00ff00", 
+        "color4": "#ff00ff", 
+        "blendtype": 1
+    },
+    "sin": [
+        10, 
+        0, 
+        187
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "hues": [
+        0,
+        "#ff0000",
+        "00ff00"
+    ],
+    "spread": 0,
+    "randomcolor": 0,
+    "color": "#ff0000",
+    "blend": 20,
+    "length": [
+        2,
+        10
+    ],
+    "spawnodds": 3,
+    "rgb": [
+        0,
+        255,
+        10
+    ]
+}

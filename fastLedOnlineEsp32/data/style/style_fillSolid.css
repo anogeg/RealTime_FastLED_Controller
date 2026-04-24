@@ -1,0 +1,24 @@
+#color{
+    appearance: none;
+    border: none;
+    background: none;
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+}
+
+.rgb{
+    display:flex;
+    flex-direction: column;
+}
+
+.rgb .rgbset{
+    display: none;
+}
+#rgbOn:checked ~ .rgbset{
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    margin: auto;
+    margin-top: 10px;
+}

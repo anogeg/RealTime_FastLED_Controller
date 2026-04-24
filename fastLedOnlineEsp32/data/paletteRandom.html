@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Palette Random</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_paletteRandom.css') }}">
+    <link rel="stylesheet" href="style_paletteRandom.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./static/scripts/utilities.js" defer></script>
+    <script src="./static/scripts/paletteRandom.js" defer></script>
+    <script>
+        let v_time = '{{ settings[0] }}';
+        let v_deltaIndex = '{{ settings[1] }}';
+        let v_maxChange = '{{ settings[2] }}';
+        let v_deltaColor = '{{ settings[3] }}';
+        let v_allHue = '{{ settings[4] }}';
+        let v_lowHue = '{{ settings[5] }}';
+        let v_highHue = '{{ settings[6] }}';
+        let v_lowLimit = '{{ settings[7] }}';
+        let v_highLimit = '{{ settings[8] }}';
+        let v_speed = '{{ settings[9] }}';
+        let v_blendType = '{{ settings[10] }}';
+    </script>
+</head>
+
+<body>
+    <span id="timeValue">5</span>
+    <label for="time">Temps entre les changement de palette (en s)</label>
+    <input type="range" name="time" id="time" min="0" max="32" step="1" value="5"
+        onchange="rangeSlide(this.value, 'timeValue')"
+        oninput="rangeSlide(this.value, 'timeValue')">
+
+    <span id="deltaindexValue">20</span>
+    <label for="deltaindex">Différence d'index de palette entre chaque pixel</label>
+    <input type="range" name="deltaindex" id="deltaindex" min="0" max="30" step="1" value="20"
+        onchange="rangeSlide(this.value, 'deltaindexValue')"
+        oninput="rangeSlide(this.value, 'deltaindexValue')">
+
+    <span id="maxchangeValue">24</span>
+    <label for="maxchange">Rapidité de changement entre palettes</label>
+    <input type="range" name="maxchange" id="maxchange" min="0" max="255" step="1" value="24"
+        onchange="rangeSlide(this.value, 'maxchangeValue')"
+        oninput="rangeSlide(this.value, 'maxchangeValue')">
+
+    <span id="deltacolorValue">32</span>
+    <label for="deltacolor">Différence de couleurs dans la palette (plus haut = plus de différence)</label>
+    <input type="range" name="deltacolor" id="deltacolor" min="0" max="255" step="1" value="32"
+        onchange="rangeSlide(this.value, 'deltacolorValue')"
+        oninput="rangeSlide(this.value, 'deltacolorValue')">
+        
+    <input type="radio" name="hue" id="all" value="1" checked>
+    <label for="all">Toute les teintes</label>
+    <input type="radio" name="hue" id="range" value="0">
+    <label for="range">Fourchette de teintes</label>
+    <div class="hue">
+        <input type="color" id="hue1">
+        <input type="color" id="hue2">
+    </div>
+
+    <span id="lowlimitValue">10</span>
+    <label for="lowlimit">Limite basse pour le fading</label>
+    <input type="range" name="lowlimit" id="lowlimit" min="0" max="250" step="1" value="10"
+        onchange="rangeSlide(this.value, 'lowlimitValue')"
+        oninput="rangeSlide(this.value, 'lowlimitValue')">
+
+    <span id="highlimitValue">20</span>
+    <label for="highlimit">Limite haute pour le fading</label>
+    <input type="range" name="highlimit" id="highlimit" min="0" max="255" step="1" value="20"
+        onchange="rangeSlide(this.value, 'highlimitValue')"
+        oninput="rangeSlide(this.value, 'highlimitValue')">
+
+    <span id="speedValue">100</span>
+    <label for="speed">Speed</label>
+    <input type="range" name="speed" id="speed" min="0" max="255" step="1" value="100"
+        onchange="rangeSlide(this.value, 'speedValue')"
+        oninput="rangeSlide(this.value, 'speedValue')">
+
+    <input type="radio" name="blendtype" id="linear" value="1" checked>
+    <label for="linear">Linear Blend</label>
+    <input type="radio" name="blendtype" id="no" value="0">
+    <label for="no">No Blend</label>
+    
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

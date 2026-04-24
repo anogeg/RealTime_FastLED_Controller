@@ -1,0 +1,66 @@
+button {
+    border: none;
+    transition: 0.5s;
+    font-size: 2.5em;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+.power{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    margin: auto;
+}
+.power > h1, .power > h2{
+    text-align: center;
+    margin-bottom: 0px;
+    margin-top: 0;
+}
+.power > span{
+    margin: auto;
+    font-size: 3em;
+}
+
+.buttons {
+    display: grid;
+    margin: 2%;
+    grid-template-columns: 32% 32% 32%;
+    grid-column-gap: 2%;
+    grid-row-gap: 20px;
+}
+
+.buttons>button {
+    height: 100px;
+}
+
+.buttons>button:hover {
+    transform: scale(110%);
+}
+
+.brightglint {
+    width: 80%;
+    margin: auto;
+}
+
+.brightglint span,
+label {
+    width: 100%;
+    text-align: center;
+}
+
+.glintset {
+    display: none;
+}
+
+#glinton:checked~.glintset {
+    display: flex;
+    flex-direction: column;
+    border: solid 1px aqua;
+}
+
+.stop {
+    width: 80%;
+    height: 100px;
+    margin: 2.5% auto;
+}

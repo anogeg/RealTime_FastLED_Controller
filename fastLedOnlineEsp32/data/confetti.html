@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CONFETTI</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_confetti.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_storeButton.css') }}">
+    <link rel="stylesheet" href="style_confetti.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./static/scripts/utilities.js" defer></script>
+    <script src="./static/scripts/confetti.js" defer></script>
+    <script>
+        let v_fade = '{{ settings[0] }}';
+        let v_speed = '{{ settings[1] }}';
+        let v_deltaHue = '{{ settings[2] }}';
+        let v_hue = '{{ settings[3] }}';
+    </script>
+</head>
+
+<body>
+    <span id="fadeValue"></span>
+    <label for="fade">Fade Value</label>
+    <input type="range" id="fade" min="0" , max="255" onchange="rangeSlide(this.value, 'fadeValue')"
+        oninput="rangeSlide(this.value, 'fadeValue')">
+
+    <span id="speedValue"></span>
+    <label for="speed">Vitesse</label>
+    <input type="range" id="speed" min="0" , max="255" onchange="rangeSlide(this.value, 'speedValue')"
+        oninput="rangeSlide(this.value, 'speedValue')">
+
+    <span id="deltaHueValue"></span>
+    <label for="deltaHue">Différence de teinte</label>
+    <input type="range" id="deltaHue" min="0" , max="255" onchange="rangeSlide(this.value, 'deltaHueValue')"
+        oninput="rangeSlide(this.value, 'deltaHueValue')">
+
+    <span id="hueValue"></span>
+    <label for="hue">Teinte</label>
+    <input type="range" id="hue" min="0" , max="255" onchange="rangeSlide(this.value, 'hueValue')"
+        oninput="rangeSlide(this.value, 'hueValue')">
+
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>FIRE</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_fire.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_storeButton.css') }}">
+    <link rel="stylesheet" href="style_fire.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./static/scripts/utilities.js" defer></script>
+    <script src="./static/scripts/fire.js" defer></script>
+    <script>
+        let v_palette = '{{ settings[0] }}';
+        let v_colors = ['{{ settings[1][0] }}',
+                        '{{ settings[1][1] }}',
+                        '{{ settings[1][2] }}',
+                        '{{ settings[1][3] }}',
+                        '{{ settings[1][4] }}']
+        let v_hue = '{{ settings[2] }}';
+        let v_cooling = '{{ settings[3] }}';
+        let v_sparking = '{{ settings[4] }}';
+        let v_direction = '{{ settings[5] }}';
+    </script>
+</head>
+
+<body>
+    <div>
+        <div class="preset">
+            <h1>Palette</h1>
+            <input type="radio" name="preset" id="custompreset" value="-1" checked>
+            <label for="custompreset">Custom Préenregistré</label>
+            <input type="radio" name="preset" id="custom" value="0">
+            <label for="custom">Custom</label>
+            <input type="radio" name="preset" id="party" value="1">
+            <label for="party">Party</label>
+            <input type="radio" name="preset" id="rainbow" value="3">
+            <label for="rainbow">Rainbow</label>
+            <input type="radio" name="preset" id="rainbows" value="4">
+            <label for="rainbows">Rainbow Stripes</label>
+            <input type="radio" name="preset" id="cloud" value="5">
+            <label for="cloud">Cloud</label>
+            <input type="radio" name="preset" id="ocean" value="6">
+            <label for="ocean">Ocean</label>
+            <input type="radio" name="preset" id="coldwater" value="7">
+            <label for="coldwater">Cold Water</label>
+            <input type="radio" name="preset" id="warmwater" value="8">
+            <label for="warmwater">Warm Water</label>
+            <input type="radio" name="preset" id="forest" value="9">
+            <label for="forest">Forest</label>
+            <input type="radio" name="preset" id="red" value="2">
+            <label for="red">Red Fire</label>
+            <input type="radio" name="preset" id="blue" value="211">
+            <label for="blue">Blue Fire</label>
+            <input type="radio" name="preset" id="green" value="210">
+            <label for="green">Green Fire</label>
+            <input type="radio" name="preset" id="yellow" value="213">
+            <label for="yellow">Yellow Fire</label>
+            <input type="radio" name="preset" id="pink" value="212">
+            <label for="pink">Pink Fire</label>
+            <input type="radio" name="preset" id="customhue" value="254">
+            <label for="customhue">Custom Color Fire</label>
+            <input type="radio" name="preset" id="rgb" value="255">
+            <label for="rgb">RGB Fire</label>
+            <div class="custom">
+                <h2>Palette Custom</h2>
+                <div id="color-custom-block">
+                    <input type="color" name="color1" id="color" value="#ff0000">
+                    <input type="color" name="color2" id="color" value="#ff0055">
+                    <input type="color" name="color3" id="color" value="#ff0088">
+                    <input type="color" name="color4" id="color" value="#ff00dd">
+                </div>
+            </div>
+            <div class="hue">
+                <h2>Teinte Custom</h2>
+                <input type="color" name="color5" id="color" value="#ff0000">
+            </div>
+            <div class="rgbset">
+                <h1>Rgb</h1>
+                <span id="hueValue">0</span>
+                <label for="hue">Teinte</label>
+                <input type="range" name="hue" id="hue" min="0" max="100" step="1" value="0"
+                    onchange="rangeSlide(this.value, 'hueValue')" onmousemove="rangeSlide(this.value, 'hueValue')">
+            </div>
+        </div>
+        
+        <div>
+            <input type="radio" name="dir" id="forw" value="1" checked>
+            <label for="forw">Avant</label>
+            <input type="radio" name="dir" id="back" value="0">
+            <label for="back">Arrière</label>
+        </div>
+        
+        <div>
+            <span id="sparkingValue">40</span>
+            <label for="speed">Sparking</label>
+            <input type="range" name="sparking" id="sparking" min="0" max="200" value="40" 
+                onchange="rangeSlide(this.value, 'sparkingValue')" onmousemove="rangeSlide(this.value, 'sparkingValue')">
+                
+            <span id="coolingValue">60</span>
+            <label for="fade">Cooling</label>
+            <input type="range" name="cooling" id="cooling" min="0" max="255" value="60"
+                onchange="rangeSlide(this.value, 'coolingValue')" onmousemove="rangeSlide(this.value, 'coolingValue')">
+        </div>
+        
+        <button class="store">Enregistrer</button>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+
+<head>
+    <title>Comet</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_comet.css') }}">
+    <link rel="stylesheet" href="style_comet.css">
+</head>
+
+<body>
+    <form action="/cometp">
+        <div class="rgb">
+            <input type="radio" name="rgb" id="rgbOn" value="on">
+            <label for="rgbOn">Rgb On</label>
+            <input type="radio" name="rgb" id="rgbOff" value="off" checked>
+            <label for="rgbOff">Rgb Off</label>
+            <div class="rgbset">
+                <h2>Rgb</h2>
+                <span id="hueValue">0</span>
+                <label for="hue">Teinte</label>
+                <input type="range" name="hue" id="hue" min="0" max="255" step="1" value="0"
+                    onchange="rangeSlide(this.value, 'hueValue')" onmousemove="rangeSlide(this.value, 'hueValue')">
+                <span id="saturationValue">255</span>
+                <label for="saturation">Saturation</label>
+                <input type="range" name="saturation" id="saturation" min="0" max="255" step="1" value="255"
+                    onchange="rangeSlide(this.value, 'saturationValue')"
+                    onmousemove="rangeSlide(this.value, 'saturationValue')">
+            </div>
+             <div class="color">
+                <h2>Couleur</h2>
+                <input type="color" name="color" id="color" value="#00ff00">
+            </div>
+        </div>
+            
+        <span id="fade_value">64</span>
+        <label for="fade">Rapidité de l'effacement</label>
+        <input type="range" name="fade" id="fade" min="0" max="255" value="64" onchange="rangeSlide(this.value, 'fade_value')"
+            onmousemove="rangeSlide(this.value, 'fade_value')">
+        
+        <span id="maxlimit_value">3</span>
+        <label for="maxlimit">Chance de degradation</label>
+        <input type="range" name="maxlimit" id="maxlimit" min="2" max="10" value="3" onchange="rangeSlide(this.value, 'maxlimit_value')"
+            onmousemove="rangeSlide(this.value, 'maxlimit_value')">
+            
+        <label for="lenght">Longueur du météor</label>
+        <input type="number" name="lenght" id="lenght" min="1" max="255" value="5">
+            
+        <h1>Direction</h1>
+        <input type="radio" name="dir" id="forw" value="0" checked>
+        <label for="forw">Avant</label>
+        <input type="radio" name="dir" id="back" value="1">
+        <label for="back">Arrière</label>
+        <input type="radio" name="dir" id="sin" value="2">
+        <label for="sin">Rebond lisse</label>
+        
+        <div class="speed">
+            <span id="speed_value">10</span>
+            <label for="speed">Vitesse</label>
+            <input type="range" name="speed" id="speed" min="0" max="255" step="1" value="10"
+                onchange="rangeSlide(this.value, 'speed_value')" onmousemove="rangeSlide(this.value, 'speed_value')">
+                <input type="radio" name="bounce" id="with" value="1" checked>
+                <label for="with">Rebondi</label>
+                <input type="radio" name="bounce" id="without" value="0">
+                <label for="without">Rebondi pas</label>
+        </div>
+        
+        <div class="sinset">       
+            <span id="bpm_value">10</span>
+            <label for="bpm">BPM</label>
+            <input type="range" name="bpm" id="bpm" min="0" max="120" step="1" value="10"
+                onchange="rangeSlide(this.value, 'bpm_value')" onmousemove="rangeSlide(this.value, 'bpm_value')">
+                
+            <span id="low_value">0</span>
+            <label for="low">Index bas</label>
+            <input type="range" name="low" id="low" min="0" max="300" step="1" value="0"
+                onchange="rangeSlide(this.value, 'low_value')" onmousemove="rangeSlide(this.value, 'low_value')">
+                
+            <span id="high_value">300</span>
+            <label for="high">Index haut</label>
+            <input type="range" name="high" id="high" min="0" max="300" step="1" value="300"
+                onchange="rangeSlide(this.value, 'high_value')" onmousemove="rangeSlide(this.value, 'high_value')">
+        </div> 
+            
+        <input type="submit" class="submit">
+    </form>
+    <script type="text/javascript">
+        function rangeSlide(value, id) {
+            document.getElementById(id).innerHTML = value;
+        }
+    </script>
+</body>
+
+</html>

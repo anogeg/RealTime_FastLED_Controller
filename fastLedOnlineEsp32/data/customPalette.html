@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Custom Palette</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style_customPalette.css') }}">
+    <link rel="stylesheet" href="style_customPalette.css">
+</head>
+
+<body>
+    <form action="/custompalettep">
+        <h2>Custom Palette</h2>
+	<input type="color" name="color1" id="color" value="#ff0000">
+	<input type="color" name="color2" id="color" value="#ff0033">
+	<input type="color" name="color3" id="color" value="#ff0066">
+	<input type="color" name="color4" id="color" value="#ff0000">
+        <input type="submit" class="submit">
+    </form>
+</body>
+
+</html>

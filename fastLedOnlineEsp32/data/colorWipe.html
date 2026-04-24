@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ColorWipe</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style/style_colorWipe.css">
+    <link rel="stylesheet" href="style/global.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascript/utilities.js" defer></script>
+    <script src="javascript/colorWipe.js" defer></script>
+    <script>
+        let v_direction = '%direction%';
+
+        let v_bpm = '%sin_0%';
+        let v_low = '%sin_1%';
+        let v_high = '%sin_2%';
+
+        let v_rgb = '%rgb_0%';
+        let v_saturation = '%rgb_1%';
+        let v_speed = '%rgb_2%';
+    </script>
+</head>
+
+<body>
+    <h1>Direction</h1>
+    <input type="radio" name="dir" id="forw" value="1" checked>
+    <label for="forw">Avant</label>
+    <input type="radio" name="dir" id="back" value="0">
+    <label for="back">Arrière</label>
+    <input type="radio" name="dir" id="sin" value="2">
+    <label for="sin">Rebond (sin)</label>
+
+    <div class="sinset">
+        <span id="bpm_value"></span>
+        <label for="bpm">BPM</label>
+        <input type="range" name="bpm" id="bpm" min="0" max="120" step="1"
+            onchange="updateDisplayedValue(this.value, 'bpm_value')"
+            oninput="updateDisplayedValue(this.value, 'bpm_value')">
+    </div>
+
+    <span id="low_value"></span>
+    <label for="low">Position minimum</label>
+    <input type="range" name="low" id="low" min="0" max="300" step="1"
+        onchange="updateDisplayedValue(this.value, 'low_value');verifyOrdinality('low', 'high')"
+        oninput="updateDisplayedValue(this.value, 'low_value');verifyOrdinality('low', 'high')">
+
+    <span id="high_value"></span>
+    <label for="high">Position maximum</label>
+    <input type="range" name="high" id="high" min="0" max="300" step="1"
+        onchange="updateDisplayedValue(this.value, 'high_value');verifyOrdinality('low', 'high')"
+        oninput="updateDisplayedValue(this.value, 'high_value');verifyOrdinality('low', 'high')">
+
+    <div class="rgb">
+        <h1 style="margin-bottom: 25px;">RGB</h1>
+        <input type="radio" name="rgb" id="rgbOn" value="on">
+        <label for="rgbOn">Rgb On</label>
+        <input type="radio" name="rgb" id="rgbOff" value="off">
+        <label for="rgbOff">Rgb Off</label>
+
+        <div class="rgbset">
+            <label for="saturation" style="margin-top: 30px;">Saturation</label>
+            <span id="saturation_value"></span>
+            <input type="range" name="saturation" id="saturation" min="0" max="255" step="1"
+                onchange="updateDisplayedValue(this.value, 'saturation_value')"
+                oninput="updateDisplayedValue(this.value, 'saturation_value')">
+
+            <label for="speed">Vitesse</label>
+            <span id="speed_value"></span>
+            <input type="range" name="speed" id="speed" min="0" max="100" step="1"
+                onchange="updateDisplayedValue(this.value, 'speed_value')"
+                oninput="updateDisplayedValue(this.value, 'speed_value')">
+        </div>
+    </div>
+
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

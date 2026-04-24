@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Flush Palette</title>
+    <link rel="stylesheet" href="style/style_flushPalette.css">
+    <link rel="stylesheet" href="style/global.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascipt/utilities.js" defer></script>
+    <script src="javascript/flushPalette.js" defer></script>
+    <script>
+        let v_colors = ['%colors_0%',
+            '%colors_1%',
+            '%colors_2%',
+            '%colors_3%',];
+        let v_palette = '%palette%';
+    </script>
+</head>
+
+<body>
+    <div class="preset">
+        <h2>Palette</h2>
+        <input type="radio" name="preset" id="custompreset" value="-1">
+        <label for="custompreset">Custom Préenregistré</label>
+        <input type="radio" name="preset" id="custom" value="0">
+        <label for="custom">Custom</label>
+        <input type="radio" name="preset" id="party" value="1">
+        <label for="party">Party</label>
+        <input type="radio" name="preset" id="heat" value="2">
+        <label for="heat">Heat</label>
+        <input type="radio" name="preset" id="rainbow" value="3">
+        <label for="rainbow">Rainbow</label>
+        <input type="radio" name="preset" id="rainbows" value="4">
+        <label for="rainbows">Rainbow Stripes</label>
+        <input type="radio" name="preset" id="cloud" value="5">
+        <label for="cloud">Cloud</label>
+        <input type="radio" name="preset" id="ocean" value="6">
+        <label for="ocean">Ocean</label>
+        <input type="radio" name="preset" id="coldwater" value="7">
+        <label for="coldwater">Cold Water</label>
+        <input type="radio" name="preset" id="warmwater" value="8">
+        <label for="warmwater">Warm Water</label>
+        <input type="radio" name="preset" id="forest" value="9">
+        <label for="forest">Forest</label>
+        <div class="custom">
+            <h2>Palette Custom</h2>
+            <input type="color" name="color1" id="color" value="#ff0000">
+            <input type="color" name="color2" id="color" value="#ff0055">
+            <input type="color" name="color3" id="color" value="#ff0088">
+            <input type="color" name="color4" id="color" value="#ff00dd">
+        </div>
+    </div>
+
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

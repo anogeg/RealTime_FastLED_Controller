@@ -1,0 +1,26 @@
+.rgb{
+    display:flex;
+    flex-direction: column;
+}
+
+.hue,
+.color,
+.rgb .rgbset{
+    display: none;
+}
+
+#rgb_on:checked ~ .rgbset,
+#randomColor_no:checked ~ .color,
+#hue_range:checked ~ .hue{
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    margin: auto;
+    margin-top: 10px;
+}
+
+#hue_all+label,
+#spread_blur+label,
+#randomColor_yes+label{
+    margin-top: 50px;
+}

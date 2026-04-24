@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fill</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style/style_fillSolid.css">
+    <link rel="stylesheet" href="style/global.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascript/utilities.js" defer></script>
+    <script src="javascript/fillSolid.js" defer></script>
+    <script>
+        let v_color = '%color%';
+        let v_rgb = '%rgb_0%';
+        let v_saturation = '%rgb_1%';
+        let v_speed = '%rgb_2%';
+        let v_density = '%density%';
+    </script>
+</head>
+
+<body>
+    <div class="color">
+        <h1>Couleur</h1>
+        <input type="color" name="color" id="color">
+    </div>
+    <div class="rgb">
+        <h1>Rgb</h1>
+        <input type="radio" name="rgb" id="rgbOn" value="on">
+        <label for="rgbOn">Rgb On</label>
+        <input type="radio" name="rgb" id="rgbOff" value="off">
+        <label for="rgbOff">Rgb Off</label>
+        <div class="rgbset">
+            <label for="saturation">Saturation</label>
+            <span id="saturation_value"></span>
+            <input type="range" name="saturation" id="saturation" min="0" max="255" step="1"
+                onchange="updateDisplayedValue(this.value, 'saturation_value')"
+                oninput="updateDisplayedValue(this.value, 'saturation_value')">
+
+                <label for="speed">Vitesse</label>
+            <span id="speed_value"></span>
+            <input type="range" name="speed" id="speed" min="0" max="100" step="1"
+                onchange="updateDisplayedValue(this.value, 'speed_value')" oninput="updateDisplayedValue(this.value, 'speed_value')">
+        </div>
+    </div>
+    <div class="dens">
+        <h1 style="margin-bottom: 20px;">Densité</h1>
+        <input type="radio" name="density" id="isOn" value="1">
+        <label for="isOn">150 Leds</label>
+        <input type="radio" name="density" id="isOff" value="0">
+        <label for="isOff">300 Leds</label>
+    </div>
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>

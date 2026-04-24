@@ -1,0 +1,20 @@
+.sinset{
+    display:none;
+}
+#sin:checked ~ .sinset{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    width: 90%;
+    margin-left: 5%;
+}
+
+.rgbset{
+    display: none;
+}
+.rgb #rgbOn:checked ~ .rgbset{
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    margin-left: 5%;
+}

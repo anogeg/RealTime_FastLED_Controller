@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Palette</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style/style_fillPalette.css">
+    <link rel="stylesheet" href="style/global.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="javascript/utilities.js" defer></script>
+    <script src="javascript/fillPalette.js" defer></script>
+    <script>
+        let v_deltaIndex = '%deltaindex%';
+        let v_direction = '%direction%';
+        let v_bpm = '%sin_0%';
+        let v_low = '%sin_1%';
+        let v_high = '%sin_2%';
+        let v_blendType = '%palette_blendtype%';
+        let v_palette = '%palette_palette%';
+        let v_colors = [
+        '%palette_color1%',
+        '%palette_color2%',
+        '%palette_color3%',
+        '%palette_color4%'
+        ];
+    </script>
+</head>
+
+<body>
+    <div class="input">
+        <div class="preset">
+            <h2>Palette</h2>
+            <input type="radio" name="preset" id="custompreset" value="-1">
+            <label for="custompreset">Custom Préenregistré</label>
+            <input type="radio" name="preset" id="custom" value="0">
+            <label for="custom">Custom</label>
+            <input type="radio" name="preset" id="party" value="1">
+            <label for="party">Party</label>
+            <input type="radio" name="preset" id="heat" value="2">
+            <label for="heat">Heat</label>
+            <input type="radio" name="preset" id="rainbow" value="3">
+            <label for="rainbow">Rainbow</label>
+            <input type="radio" name="preset" id="rainbows" value="4">
+            <label for="rainbows">Rainbow Stripes</label>
+            <input type="radio" name="preset" id="cloud" value="5">
+            <label for="cloud">Cloud</label>
+            <input type="radio" name="preset" id="ocean" value="6">
+            <label for="ocean">Ocean</label>
+            <input type="radio" name="preset" id="coldwater" value="7">
+            <label for="coldwater">Cold Water</label>
+            <input type="radio" name="preset" id="warmwater" value="8">
+            <label for="warmwater">Warm Water</label>
+            <input type="radio" name="preset" id="forest" value="9">
+            <label for="forest">Forest</label>
+            <div class="custom">
+                <h2>Palette Custom</h2>
+                <input type="color" name="color1" id="color" value="#ff0000">
+                <input type="color" name="color2" id="color" value="#ff0055">
+                <input type="color" name="color3" id="color" value="#ff0088">
+                <input type="color" name="color4" id="color" value="#ff00dd">
+            </div>
+        </div>
+    </div>
+    <h1>Blend Type</h1>
+    <input type="radio" name="blendtype" id="linear" value="1">
+    <label for="linear">Linear Blend</label>
+    <input type="radio" name="blendtype" id="no" value="0">
+    <label for="no">No Blend</label>
+
+    <label for="deltaIndex">Différence de couleur (plus bas = plus lisse)</label>
+    <span id="deltaIndex_value"></span>
+    <input type="range" name="deltaIndex" id="deltaIndex" min="0" max="70" step="1"
+        onchange="updateDisplayedValue(this.value, 'deltaIndex_value')" oninput="updateDisplayedValue(this.value, 'deltaIndex_value')">
+
+    <h1>Direction</h1>
+    <input type="radio" name="dir" id="forw" value="0">
+    <label for="forw">Avant</label>
+    <input type="radio" name="dir" id="back" value="1">
+    <label for="back">Arrière</label>
+    <input type="radio" name="dir" id="sin" value="2">
+    <label for="sin">Rebond (sin)</label>
+
+    <div class="sinset">
+        <label for="bpm">BPM</label>
+        <span id="bpm_value"></span>
+        <input type="range" name="bpm" id="bpm" min="0" max="120" step="1"
+            onchange="updateDisplayedValue(this.value, 'bpm_value')" oninput="updateDisplayedValue(this.value, 'bpm_value')">
+
+            <label for="low">Index bas</label>
+        <span id="low_value"></span>
+        <input type="range" name="low" id="low" min="0" max="255" step="1"
+            onchange="updateDisplayedValue(this.value, 'low_value');verifyOrdinality('low', 'high')"
+            oninput="updateDisplayedValue(this.value, 'low_value');verifyOrdinality('low', 'high')">
+
+            <label for="high">Index haut</label>
+            <span id="high_value"></span>
+        <input type="range" name="high" id="high" min="0" max="255" step="1"
+            onchange="updateDisplayedValue(this.value, 'high_value');verifyOrdinality('low', 'high')"
+            oninput="updateDisplayedValue(this.value, 'high_value');verifyOrdinality('low', 'high')">
+    </div>
+    <button class="store">Enregistrer</button>
+</body>
+
+</html>
